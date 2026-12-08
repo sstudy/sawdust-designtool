@@ -12,11 +12,11 @@
 <header>
   <nav><a href="index.html">Home</a><a href="manual.html">User Manual</a><a href="tutorials.html">Tutorials</a><a href="gallery.html">Gallery</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="meta"><strong>Effective date:</strong> 17 September 2026<br>
-  <strong>Applies to:</strong> SawDust — A Woodworking Design Tool, version 6.0 and later, for Windows</p>
+  <p class="meta"><strong>Effective date:</strong> 8 December 2026<br>
+  <strong>Applies to:</strong> SawDust — A Woodworking Design Tool, version 6.0 and later, for Windows, and the forms on the SawDust website</p>
 </header>
 <main>
-  <p>SawDust is a desktop design tool. It has no accounts, no sign-in, and no SawDust-operated server. Your designs stay on your computer. The one feature that sends design data anywhere is the optional AI Apprentice, and it sends that data to Anthropic, using an API key that you supply, only when you use it.</p>
+  <p>SawDust is a desktop design tool. It has no accounts, no sign-in. <strong>The app itself talks to no server operated by the developer.</strong> Your designs stay on your computer. The one feature that sends design data anywhere is the optional AI Apprentice, and it sends that data to Anthropic, using an API key that you supply, only when you use it.</p>
 
   <h2>What SawDust does not do</h2>
   <ul>
@@ -62,6 +62,14 @@
 
   <h2>Diagnostic reporting</h2>
   <p>SawDust does not transmit diagnostics. The app contains a developer diagnostic option that can forward application events to a server address. It is inactive unless someone manually creates a configuration file on the computer naming that address; SawDust never creates this file, no address ships with the app, and there is no such file on a Store installation.</p>
+
+  <h2 id="forms">The website's forms (optional)</h2>
+  <p>The SawDust website has two forms: <strong>Report a problem</strong> and <strong>Share a design</strong>. They are web pages, not part of the app. SawDust can open them for you, but it sends nothing itself — what is sent is what you type or attach on the page, when you press Send.</p>
+  <ul>
+    <li><strong>Report a problem</strong> sends your description, the diagnostics you paste (your SawDust version, Windows version, display unit and the last lines of the log, with your user name and computer name already removed), a screenshot if you attach one, and your email address if you give one.</li>
+    <li><strong>Share a design</strong> sends the design file and screenshot you choose, the title, description and credit you type, and your email address if you give one. A person reviews each design before it is published in the gallery under CC BY 4.0. Your email address is never published.</li>
+  </ul>
+  <p>The forms are received by a small service the developer runs on Cloudflare, which checks that the sender is a person (Cloudflare Turnstile) and passes the submission to the developer in a private GitHub repository. Attached files are kept for 90 days and then deleted automatically. Nothing you send is sold or used for advertising. To have a submission deleted sooner, write to the address below.</p>
 
   <h2>Children</h2>
   <p>SawDust is a general-purpose design tool and is not directed at children. It does not knowingly collect personal information from anyone, including children.</p>

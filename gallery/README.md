@@ -20,10 +20,10 @@ A template is a `.swdt` plus a `template.json` manifest. To install one, copy it
 
 ## Sharing your own
 
-Open a [Share a design](https://github.com/sstudy/sawdust-designtool/issues/new/choose) issue and attach the files. The rules:
+Use the site's [Share a design](https://sstudy.github.io/sawdust-designtool/share.html) form — no account needed. If you have a GitHub account you can instead open a [Share a design](https://github.com/sstudy/sawdust-designtool/issues/new/choose) issue and attach the files; or email them to [sawdust.designtool@outlook.com](mailto:sawdust.designtool@outlook.com). The rules:
 
 - **Attach only the `.swdt`** (and `template.json` for a template) **and a screenshot.** Do not attach the `.swdt.chat.json`, `.swdt.log.json` or `.swdt.view.json` files that SawDust keeps beside a design. The chat transcript in particular can contain your own conversation.
 - **Check the project name and notes** (File → Design Notes) for anything you would not want public. Clear them before saving the copy you share.
 - **Reference photos:** a design's `.assets` folder is not needed and is not published. Share only photos you took yourself.
-- **Licence:** everything in this gallery is offered under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). By sharing a design you agree to that: anyone may use, adapt and redistribute it, with credit to you. Say how you want to be credited in the issue.
+- **Licence:** everything in this gallery is offered under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). By sharing a design you agree to that: anyone may use, adapt and redistribute it, with credit to you. Say how you want to be credited.
 - Designs are reviewed before they are added, so allow a few days.

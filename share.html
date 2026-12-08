@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawDust — Share a design</title>
+<meta name="description" content="Share a SawDust design with the community gallery under CC BY 4.0. No account needed.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">Home</a><a href="manual.html">User Manual</a><a href="tutorials.html">Tutorials</a><a href="gallery.html">Gallery</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <h1>Share a design</h1>
+  <p class="tagline">Add yours to the <a href="gallery.html">gallery</a> — no account needed</p>
+</header>
+<main>
+  <h2>What to bring</h2>
+  <ul>
+    <li><strong>The design file itself</strong>, the one that ends <code>.swdt</code>.</li>
+    <li><strong>A screenshot</strong> of it in SawDust (PNG or JPEG).</li>
+    <li>For a template, its <code>template.json</code> as well.</li>
+  </ul>
+  <h2>What not to bring</h2>
+  <ul>
+    <li>The <code>.chat.json</code>, <code>.log.json</code> and <code>.view.json</code> files SawDust keeps beside a design. The chat transcript in particular can hold your own conversation.</li>
+    <li>Anything private in the project name or the design's notes (<strong>File → Design Notes</strong>). Clear it before saving the copy you share.</li>
+    <li>Photos you did not take yourself. A design's <code>.assets</code> folder is not needed.</li>
+  </ul>
+  <p>A person reviews each design before it appears — allow a few days. Your email address, if you give one, is never published. More in the <a href="privacy.html#forms">privacy policy</a>.</p>
+
+  <form id="intake-form" class="intake card" data-intake="share" hidden>
+    <label for="design">Design file <span class="optional">(.swdt, up to 5 MB)</span></label>
+    <input type="file" id="design" name="design" accept=".swdt" required>
+
+    <label for="screenshot">Screenshot <span class="optional">(PNG or JPEG, up to 5 MB)</span></label>
+    <input type="file" id="screenshot" name="screenshot" accept="image/png,image/jpeg" required>
+
+    <label for="manifest">template.json <span class="optional">(only for a template)</span></label>
+    <input type="file" id="manifest" name="manifest" accept=".json,application/json">
+
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required maxlength="120">
+
+    <label for="description">Description</label>
+    <p class="hint" id="description-hint">What it is, what it shows off, and anything worth trying with its parameters.</p>
+    <textarea id="description" name="description" required maxlength="2000" rows="6" aria-describedby="description-hint"></textarea>
+
+    <label for="credit">How you'd like to be credited</label>
+    <input type="text" id="credit" name="credit" required maxlength="120">
+
+    <label for="email">Email <span class="optional">(optional)</span></label>
+    <p class="hint" id="email-hint">Only if you'd like a reply. Never published.</p>
+    <input type="email" id="email" name="email" maxlength="254" autocomplete="email" aria-describedby="email-hint">
+
+    <label class="check"><input type="checkbox" name="licence" value="cc-by-4.0" required> <span>I made this design and I share it under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: anyone may use, adapt and share it, with credit to me.</span></label>
+    <label class="check"><input type="checkbox" name="checked" value="yes" required> <span>I've checked the project name and the design's notes for anything private.</span></label>
+
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div id="turnstile"></div>
+
+    <div class="send">
+      <button type="submit" class="btn">Send</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="meta">Have a GitHub account? You can also <a href="https://github.com/sstudy/sawdust-designtool/issues/new/choose">open an issue</a> on the public tracker.</p>
+  </form>
+
+  <div id="intake-sent" class="card" role="status" hidden>
+    <p><strong>Thanks — we have it.</strong> Your reference is <strong class="ref"></strong>.</p>
+    <p>A person reviews each design before it appears — allow a few days.</p>
+  </div>
+
+  <div id="intake-fallback" class="card">
+    <p id="intake-failed" class="failed" hidden><strong>That didn't send.</strong> Please email it to <a href="mailto:sawdust.designtool@outlook.com">sawdust.designtool@outlook.com</a> instead<span class="detail"></span> — what you typed is still in the form above.</p>
+    <h2>Send it by email</h2>
+    <p>Write to <a href="mailto:sawdust.designtool@outlook.com?subject=SawDust%20design%20to%20share">sawdust.designtool@outlook.com</a> with the <code>.swdt</code> file and a screenshot attached, a title, a few lines about the design, and how you'd like to be credited. Say that you share it under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and that you have checked its name and notes for anything private.</p>
+    <p class="meta">Have a GitHub account? You can also <a href="https://github.com/sstudy/sawdust-designtool/issues/new/choose">open an issue</a> on the public tracker.</p>
+  </div>
+</main>
+<footer>
+  <p>&copy; 2026 Stephen Study &middot; <a href="mailto:sawdust.designtool@outlook.com">sawdust.designtool@outlook.com</a> &middot; <a href="https://www.youtube.com/@SawDustDesignTool">YouTube</a></p>
+  <p>SawDust - A Woodworking Design Tool is an independent Windows application. It is not affiliated with Sawdust.diy, a separate browser-based carpentry tool.</p>
+</footer>
+<script src="assets/intake.js"></script>
+</body>
+</html>
