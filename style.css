@@ -5,6 +5,7 @@
   --accent: #3f6f3a;
   --rule: #e2ddd4;
   --card: #ffffff;
+  --warn: #b3412e;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -14,6 +15,7 @@
     --accent: #8fc286;
     --rule: #3a342e;
     --card: #26221e;
+    --warn: #f08a74;
   }
 }
 * { box-sizing: border-box; }
@@ -77,3 +79,23 @@ footer {
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 2rem; }
 .cards .card { margin: 0; }
+
+/* report and share forms (report.html, share.html) */
+.intake label { display: block; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; margin: 1.1rem 0 0.3rem; }
+.intake label:first-child { margin-top: 0.25rem; }
+.intake .optional { color: var(--muted); font-weight: normal; }
+.intake .hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.4rem; }
+.intake input[type=text], .intake input[type=email], .intake textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text); }
+.intake textarea { resize: vertical; }
+.intake textarea.large { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.85rem; }
+.intake input[type=file] { font: inherit; font-size: 0.95rem; }
+.intake label.check { display: flex; gap: 0.6rem; align-items: flex-start; font-family: inherit; font-weight: normal; }
+.intake label.check input { margin-top: 0.4rem; flex: none; }
+.intake .send { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.intake button.btn { border: 0; cursor: pointer; font-size: 1rem; }
+.intake button.btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+.intake .status { color: var(--muted); }
+.intake .status.error, .failed { color: var(--warn); }
+#turnstile { margin-top: 1.25rem; }
+#turnstile:empty { margin-top: 0; }
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }

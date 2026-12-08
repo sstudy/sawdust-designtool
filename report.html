@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawDust — Report a problem</title>
+<meta name="description" content="Tell the developer of SawDust Design Tool what went wrong. No account needed.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">Home</a><a href="manual.html">User Manual</a><a href="tutorials.html">Tutorials</a><a href="gallery.html">Gallery</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <h1>Report a problem</h1>
+  <p class="tagline">Tell us what went wrong — no account needed</p>
+</header>
+<main>
+  <p>Describe what you did, what you expected and what happened instead. A person reads every report. What this form sends, and how long it is kept, is in the <a href="privacy.html#forms">privacy policy</a>.</p>
+
+  <form id="intake-form" class="intake card" data-intake="report" hidden>
+    <label for="what">What happened</label>
+    <textarea id="what" name="what" required maxlength="5000" rows="6"></textarea>
+
+    <label for="diagnostics">Diagnostics <span class="optional">(optional)</span></label>
+    <p class="hint" id="diagnostics-hint">If you came here from SawDust's Help → Report a Problem, the details are already on your clipboard — click here and press Ctrl+V. They include your version, Windows version and the last 50 lines of SawDust's log, with your user name and computer name removed.</p>
+    <textarea id="diagnostics" name="diagnostics" class="large" maxlength="20000" rows="12" aria-describedby="diagnostics-hint"></textarea>
+
+    <label for="version">SawDust version <span class="optional">(optional — Help → About SawDust)</span></label>
+    <input type="text" id="version" name="version" maxlength="40" autocomplete="off">
+
+    <label for="screenshot">Screenshot <span class="optional">(optional — PNG or JPEG, up to 5 MB)</span></label>
+    <input type="file" id="screenshot" name="screenshot" accept="image/png,image/jpeg">
+
+    <label for="email">Email <span class="optional">(optional)</span></label>
+    <p class="hint" id="email-hint">Only if you'd like a reply.</p>
+    <input type="email" id="email" name="email" maxlength="254" autocomplete="email" aria-describedby="email-hint">
+
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div id="turnstile"></div>
+
+    <div class="send">
+      <button type="submit" class="btn">Send</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="meta">Have a GitHub account? You can also <a href="https://github.com/sstudy/sawdust-designtool/issues/new/choose">open an issue</a> on the public tracker.</p>
+  </form>
+
+  <div id="intake-sent" class="card" role="status" hidden>
+    <p><strong>Thanks — we have it.</strong> Your reference is <strong class="ref"></strong>.</p>
+  </div>
+
+  <div id="intake-fallback" class="card">
+    <p id="intake-failed" class="failed" hidden><strong>That didn't send.</strong> Please email it to <a href="mailto:sawdust.designtool@outlook.com">sawdust.designtool@outlook.com</a> instead<span class="detail"></span> — what you typed is still in the form above.</p>
+    <h2>Send it by email</h2>
+    <p>Write to <a href="mailto:sawdust.designtool@outlook.com?subject=SawDust%20problem%20report">sawdust.designtool@outlook.com</a> with what happened and your SawDust version (<strong>Help → About SawDust</strong>). If you came from <strong>Help → Report a Problem</strong> in SawDust, the diagnostics are on your clipboard: paste them into the email. Attach a screenshot if the problem is something you can see.</p>
+    <p class="meta">Have a GitHub account? You can also <a href="https://github.com/sstudy/sawdust-designtool/issues/new/choose">open an issue</a> on the public tracker.</p>
+  </div>
+</main>
+<footer>
+  <p>&copy; 2026 Stephen Study &middot; <a href="mailto:sawdust.designtool@outlook.com">sawdust.designtool@outlook.com</a> &middot; <a href="https://www.youtube.com/@SawDustDesignTool">YouTube</a></p>
+  <p>SawDust - A Woodworking Design Tool is an independent Windows application. It is not affiliated with Sawdust.diy, a separate browser-based carpentry tool.</p>
+</footer>
+<script src="assets/intake.js"></script>
+</body>
+</html>
