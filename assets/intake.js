@@ -10,8 +10,8 @@
 (function () {
   'use strict';
 
-  var INTAKE_URL = '';
-  var TURNSTILE_SITE_KEY = '';
+  var INTAKE_URL = 'https://sawdust-intake.sstudy-recipes.workers.dev';
+  var TURNSTILE_SITE_KEY = '0x4AAAAAAGmgvT5ObgQw914e';
 
   var MB = 1024 * 1024;
   var FILE_CAP = 5 * MB;
