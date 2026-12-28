@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself holds the page to its word: nothing from another host, and nothing sent. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>Shopping list — SawDust Design Tool</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf8f4; --text: #2b2620; --muted: #6b6259; --accent: #3f6f3a; --on-accent: #ffffff;
+  --rule: #e2ddd4; --edge: #8a8177; --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1a17; --text: #ece7df; --muted: #a59d92; --accent: #8fc286; --on-accent: #1d1a17;
+    --rule: #3a342e; --edge: #8a8177; --card: #26221e;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 1.25rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 1.2rem; margin: 1.75rem 0 0.25rem; }
+h3 { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 1.1rem 0 0.25rem; }
+p { margin: 0.6rem 0; }
+.quiet { color: var(--muted); font-size: 1rem; }
+button { font: inherit; font-weight: 600; min-height: 48px; min-width: 48px; border-radius: 10px; border: 1.5px solid var(--edge); background: var(--card); color: var(--text); touch-action: manipulation; }
+button:disabled { opacity: 0.45; }
+button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); padding: 0 1.4rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.switch { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; margin-top: 0.5rem; }
+input[type=checkbox] { width: 30px; height: 30px; margin: 0; flex: none; accent-color: var(--accent); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-bottom: 1px solid var(--rule); padding: 0.35rem 0; }
+li label { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.6rem 0; touch-action: manipulation; }
+.words { min-width: 0; overflow-wrap: anywhere; }
+.words small { display: block; color: var(--muted); font-size: 1rem; }
+li.bought .name { text-decoration: line-through; color: var(--muted); }
+.steps { display: flex; align-items: center; gap: 0.75rem; padding: 0 0 0.6rem calc(30px + 0.9rem); }
+.steps button { font-size: 1.4rem; line-height: 1; }
+.steps output { min-width: 5.5rem; text-align: center; }
+.code { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 0.25rem 1rem 1rem; margin: 2rem 0 1rem; }
+.code h2 { margin-top: 0.75rem; }
+#code { font: 700 1.75rem/1.5 ui-monospace, Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: 0.04em; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0 1.1rem; user-select: all; -webkit-user-select: all; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.25rem 16px 2.5rem; color: var(--muted); font-size: 0.95rem; }
+footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <p class="quiet" style="margin-bottom:0.25rem">SawDust Design Tool shopping list</p>
+  <h1 id="title">Shopping list</h1>
+</header>
+<main>
+  <div id="message" role="status" hidden></div>
+  <noscript><p>This page needs JavaScript to read the list in its own address.</p></noscript>
+  <div id="list" hidden>
+    <label class="switch"><input type="checkbox" role="switch" id="needed"> Still needed only</label>
+    <p id="done" class="quiet" role="status"></p>
+    <div id="sections"></div>
+    <section class="code" aria-labelledby="code-heading">
+      <h2 id="code-heading">Code for SawDust</h2>
+      <p id="code"></p>
+      <div class="buttons">
+        <button type="button" class="main" id="copy">Copy</button>
+        <button type="button" id="share" style="padding:0 1.4rem" hidden>Share</button>
+        <span id="copied" class="quiet" role="status"></span>
+      </div>
+      <p class="quiet">Back at the PC, open this design's shopping list in SawDust, click <strong>Send to Phone…</strong> and type this code under <strong>When you are back</strong>. The code changes as you tick, so read it when you have finished.</p>
+    </section>
+    <p id="unkept" hidden>This browser is not keeping your marks. Leave the page open until SawDust has the code.</p>
+  </div>
+  <p class="quiet">Your list stays on this phone. This page sends nothing.</p>
+</main>
+<footer>
+  <p>&copy; 2026 Stephen Study &middot; <a href="mailto:sawdust.designtool@outlook.com">sawdust.designtool@outlook.com</a> &middot; <a href="https://www.youtube.com/@SawDustDesignTool">YouTube</a></p>
+  <p>SawDust - A Woodworking Design Tool is an independent Windows application. It is not affiliated with Sawdust.diy, a separate browser-based carpentry tool.</p>
+</footer>
+<script type="module" src="list.js"></script>
+</body>
+</html>
